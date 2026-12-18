@@ -158,9 +158,9 @@
   </div>
 
   <script>
-    const PERMANENT_URL = "https://kirito270904.github.io/athea-may-birthday/";
+    const PERMANENT_URL = "https://kirito270904.github.io/athea-may-birthday/?v=2";
     const surpriseUrl = window.location.hostname.includes('github.io')
-      ? new URL('./', window.location.href).href
+      ? new URL('./?v=2', window.location.href).href
       : PERMANENT_URL;
 
     document.getElementById('previewLink').href = surpriseUrl;

@@ -537,14 +537,14 @@
       align-items: center;
       justify-content: center;
       width: 100%;
-      height: clamp(255px, 53vh, 370px);
+      height: calc(clamp(174px, 44vw, 280px) + 84px);
       position: relative;
     }
 
     .book-3d {
       position: relative;
-      width: clamp(160px, 42vw, 265px);
-      height: clamp(235px, 50vh, 355px);
+      width: clamp(174px, 44vw, 280px);
+      height: calc(clamp(174px, 44vw, 280px) + 74px);
       transform-style: preserve-3d;
       transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
@@ -580,12 +580,13 @@
       -webkit-backface-visibility: hidden;
       background: #ffffff;
       border-radius: 4px 16px 16px 4px;
-      padding: 8px;
+      padding: 8px 8px 10px;
       box-shadow: 0 10px 26px rgba(30, 64, 175, 0.2), 0 0 18px rgba(96, 165, 250, 0.22);
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 6px;
       overflow: hidden;
       border: 2px solid #dbeafe;
       transform: translateZ(0);
@@ -661,13 +662,12 @@
 
     .page-photo-frame {
       width: 100%;
-      height: 100%;
+      aspect-ratio: 1 / 1;
+      flex-shrink: 0;
       border-radius: 10px;
       overflow: hidden;
       position: relative;
       background: #dceeff;
-      display: flex;
-      flex-direction: column;
       transform: translateZ(0);
     }
 
@@ -675,15 +675,9 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 25%;
+      object-position: center center;
       display: block;
       transform: translateZ(0);
-      animation: kenBurns 9s ease-in-out infinite alternate;
-    }
-
-    @keyframes kenBurns {
-      from { transform: scale(1) translateZ(0); }
-      to { transform: scale(1.06) translate(-1%, -1%) translateZ(0); }
     }
 
     .book-dots {
@@ -710,25 +704,28 @@
     }
 
     .page-photo-quote-bar {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      padding: 20px 8px 8px;
-      background: linear-gradient(transparent, rgba(20, 44, 102, 0.88));
-      color: #ffffff;
-      font-size: clamp(0.62rem, 1.9vw, 0.76rem);
-      font-weight: 500;
+      flex: 1;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 6px;
+      border-radius: 8px;
+      background: #f2f8ff;
+      border: 1px solid #dbeafe;
+      color: var(--cobalt);
+      font-size: clamp(0.62rem, 1.85vw, 0.78rem);
+      font-weight: 600;
       line-height: 1.25;
       text-align: center;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
     }
 
     .page-corner-heart {
       position: absolute;
       top: 6px;
-      right: 8px;
-      font-size: 0.95rem;
+      right: 7px;
+      font-size: 0.9rem;
+      filter: drop-shadow(0 1px 3px rgba(255, 255, 255, 0.9));
     }
 
     .book-tap-instruction {
@@ -796,7 +793,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 22%;
+      object-position: center center;
       border-radius: 11px;
       display: block;
     }
@@ -903,7 +900,7 @@
 
     .lightbox-card img {
       width: 100%;
-      aspect-ratio: 840 / 1000;
+      aspect-ratio: 1 / 1;
       max-height: 58vh;
       object-fit: cover;
       border-radius: 16px;
@@ -1414,6 +1411,7 @@
 
     let morphParticles = [];
     let morphActive = true;
+    let particleStep = 4;
 
     function initParticleCanvas() {
       particleCanvas.width = window.innerWidth;
@@ -1428,7 +1426,7 @@
       offCtx.clearRect(0, 0, W, H);
 
       if (word === '❤') {
-        const scale = Math.min(W, H) * 0.011;
+        const scale = Math.min(W, H) * 0.0115;
         offCtx.save();
         offCtx.translate(W / 2, H / 2 - scale * 2);
         offCtx.fillStyle = '#ffffff';
@@ -1443,21 +1441,27 @@
         offCtx.fill();
         offCtx.restore();
       } else {
-        const maxFont = word.length <= 2 ? Math.min(W * 0.36, 210) : Math.min((W * 0.82) / (word.length * 0.62), 145);
+        const maxFont = word.length <= 2
+          ? Math.min(W * 0.36, 220)
+          : Math.min((W * 0.88) / (word.length * 0.60), 155);
         offCtx.fillStyle = '#ffffff';
+        offCtx.strokeStyle = '#ffffff';
+        offCtx.lineWidth = Math.max(2, maxFont * 0.045);
+        offCtx.lineJoin = 'round';
         offCtx.font = `900 ${Math.floor(maxFont)}px 'Outfit', sans-serif`;
         offCtx.textAlign = 'center';
         offCtx.textBaseline = 'middle';
+        offCtx.strokeText(word, W / 2, H / 2);
         offCtx.fillText(word, W / 2, H / 2);
       }
 
       const imgData = offCtx.getImageData(0, 0, W, H).data;
       const points = [];
-      const step = Math.max(4, Math.floor(Math.min(W, H) / 130));
+      particleStep = Math.max(3, Math.floor(Math.min(W, H) / 165));
 
-      for (let y = 0; y < H; y += step) {
-        for (let x = 0; x < W; x += step) {
-          if (imgData[(y * W + x) * 4 + 3] > 128) {
+      for (let y = 0; y < H; y += particleStep) {
+        for (let x = 0; x < W; x += particleStep) {
+          if (imgData[(y * W + x) * 4 + 3] > 100) {
             points.push({ x, y });
           }
         }
@@ -1476,8 +1480,8 @@
           y: particleCanvas.height / 2 + (Math.random() - 0.5) * 250,
           tx: particleCanvas.width / 2,
           ty: particleCanvas.height / 2,
-          size: Math.random() * 2.2 + 1.6,
-          color: r < 0.25 ? '#ffffff' : (r < 0.58 ? '#0284c7' : (r < 0.82 ? '#2563eb' : '#1e40af')),
+          scale: 0.88 + Math.random() * 0.24,
+          color: r < 0.30 ? '#1e3a8a' : (r < 0.62 ? '#1d4ed8' : (r < 0.86 ? '#2563eb' : '#0284c7')),
           tw: Math.random() * Math.PI * 2,
           active: true
         });
@@ -1506,10 +1510,11 @@
     function animateParticles() {
       if (morphActive) {
         pCtx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
+        const baseSz = Math.max(1.8, particleStep * 0.54);
         for (const p of morphParticles) {
           if (!p.active) continue;
-          p.x += (p.tx - p.x) * 0.18;
-          p.y += (p.ty - p.y) * 0.18;
+          p.x += (p.tx - p.x) * 0.22;
+          p.y += (p.ty - p.y) * 0.22;
           if (pointer.active) {
             const dx = p.x - pointer.x;
             const dy = p.y - pointer.y;
@@ -1521,8 +1526,8 @@
               p.y += (dy / d) * f;
             }
           }
-          p.tw += 0.12;
-          const sz = p.size * (0.9 + Math.sin(p.tw) * 0.2);
+          p.tw += 0.1;
+          const sz = baseSz * p.scale * (0.94 + Math.sin(p.tw) * 0.1);
           pCtx.fillStyle = p.color;
           pCtx.fillRect(p.x - sz, p.y - sz, sz * 2, sz * 2);
         }
@@ -1872,8 +1877,8 @@
               <div class="page-photo-frame">
                 <img src="${item.src}" decoding="async" loading="eager" alt="Athea May" />
                 <span class="page-corner-heart">💙</span>
-                <div class="page-photo-quote-bar">“${item.shortQuote}”</div>
               </div>
+              <div class="page-photo-quote-bar">“${item.shortQuote}”</div>
             `;
           } else {
             front.innerHTML = `
@@ -1893,12 +1898,12 @@
             <div class="page-photo-frame">
               <img src="${item.src}" decoding="async" loading="eager" alt="Athea May" />
               <span class="page-corner-heart">✨</span>
-              <div class="page-photo-quote-bar">“${item.shortQuote}”</div>
             </div>
+            <div class="page-photo-quote-bar">“${item.shortQuote}”</div>
           `;
         } else {
           back.innerHTML = `
-            <div style="text-align:center;padding:20px;color:#1e40af;">
+            <div style="text-align:center;padding:20px;margin:auto;color:#1e40af;">
               <div style="font-size:3rem;margin-bottom:8px;">💙</div>
               <div style="font-family:'Dancing Script',cursive;font-size:1.85rem;font-weight:700;">Happy Birthday</div>
               <div style="font-size:0.95rem;color:#365995;margin-top:4px;">Athea May</div>
@@ -1914,7 +1919,26 @@
       renderBookDots();
     }
 
-    function handleBookTap() {
+    function updateBookUI() {
+      renderBookDots();
+      if (currentSheetIndex === 0) {
+        book3d.classList.remove('is-open');
+        speechBubble.classList.remove('visible');
+        bookHint.innerHTML = `<span>👆 Tap the card to open your birthday memories 💙</span>`;
+        return;
+      }
+      book3d.classList.add('is-open');
+      speechBubble.classList.add('visible');
+      const quote = shuffledSpreadQuotes[(currentSheetIndex - 1) % shuffledSpreadQuotes.length];
+      typeQuoteInBubble(quote);
+      if (currentSheetIndex === totalSheets - 1) {
+        bookHint.innerHTML = `<span>👆 Tap right page for Finale (or left to go back) ✨</span>`;
+      } else {
+        bookHint.innerHTML = `<span>👆 Tap right to flip • left to go back (${currentSheetIndex} / ${totalSheets - 1})</span>`;
+      }
+    }
+
+    function flipForward() {
       if (bookFinished) return;
       ensureAudioRunning();
       playWhoosh();
@@ -1928,18 +1952,7 @@
         }, 380);
 
         currentSheetIndex++;
-        renderBookDots();
-        book3d.classList.add('is-open');
-        speechBubble.classList.add('visible');
-
-        const quote = shuffledSpreadQuotes[(currentSheetIndex - 1) % shuffledSpreadQuotes.length];
-        typeQuoteInBubble(quote);
-
-        if (currentSheetIndex === totalSheets - 1) {
-          bookHint.innerHTML = `<span>👆 Tap once more for the Grand Finale ✨</span>`;
-        } else {
-          bookHint.innerHTML = `<span>👆 Tap or swipe page (${currentSheetIndex} / ${totalSheets - 1})</span>`;
-        }
+        updateBookUI();
       } else {
         bookFinished = true;
         const lastSheet = bookSheets[currentSheetIndex];
@@ -1954,6 +1967,17 @@
       }
     }
 
+    function flipBackward() {
+      if (bookFinished || currentSheetIndex <= 0) return;
+      ensureAudioRunning();
+      playWhoosh();
+      currentSheetIndex--;
+      const sheet = bookSheets[currentSheetIndex];
+      sheet.style.zIndex = String(totalSheets - currentSheetIndex);
+      sheet.classList.remove('flipped');
+      updateBookUI();
+    }
+
     let touchStartX = null;
     let lastSwipeAt = 0;
     const bookViewport = document.querySelector('.book-viewport');
@@ -1964,14 +1988,22 @@
       if (touchStartX === null) return;
       const dx = e.changedTouches[0].clientX - touchStartX;
       touchStartX = null;
-      if (Math.abs(dx) > 40) {
+      if (dx < -40) {
         lastSwipeAt = Date.now();
-        handleBookTap();
+        flipForward();
+      } else if (dx > 40) {
+        lastSwipeAt = Date.now();
+        flipBackward();
       }
     }, { passive: true });
-    book3d.addEventListener('click', () => {
+    book3d.addEventListener('click', (e) => {
       if (Date.now() - lastSwipeAt < 500) return;
-      handleBookTap();
+      const clickedSheet = e.target.closest('.book-sheet');
+      if (clickedSheet && clickedSheet.classList.contains('flipped') && currentSheetIndex > 0) {
+        flipBackward();
+      } else {
+        flipForward();
+      }
     });
 
     /* ========================================================================
@@ -2223,6 +2255,12 @@
         stageBook.classList.add('active');
       }, bearStartTime + 3200));
     }
+
+    stageHeart.addEventListener('click', (e) => {
+      if (!e.target.closest('button, .heart-tile') && e.clientX) {
+        burstConfetti(e.clientX, e.clientY, 26);
+      }
+    });
 
     document.getElementById('replayShowBtn').addEventListener('click', (e) => {
       e.stopPropagation();
