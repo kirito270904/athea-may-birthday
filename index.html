@@ -967,7 +967,7 @@
 
     .letter-card {
       position: relative;
-      max-width: 440px;
+      max-width: 480px;
       width: 100%;
       max-height: 84vh;
       overflow-y: auto;
@@ -976,7 +976,7 @@
         #ffffff;
       border-radius: 24px;
       border-top: 6px solid #3b82f6;
-      padding: 28px 24px 22px;
+      padding: 26px 22px 22px;
       box-shadow: 0 20px 55px rgba(20, 44, 102, 0.25), 0 0 40px rgba(96, 165, 250, 0.38);
       animation: popIn 0.35s ease forwards;
     }
@@ -989,8 +989,8 @@
     }
 
     .letter-body {
-      font-size: 0.94rem;
-      line-height: 1.58;
+      font-size: 0.89rem;
+      line-height: 1.55;
       color: #1e3a6e;
       display: flex;
       flex-direction: column;
@@ -1241,11 +1241,11 @@
     const LETTER_LINES = [
       "It's your special day, so let yourself smile a little extra today.",
       "Laughter and peace always look best on you, just like here.",
-      "In the quietest way, seeing you happy always makes a day better.",
+      "In the quietest way, seeing you happy always makes any day better.",
       "Keep that warm heart and bright energy wherever you go.",
-      "Every sweet thing you've been praying for deserves to find you.",
-      "You don't even try, yet you make ordinary moments feel special.",
-      "Only the brightest days and genuine happiness for you ahead.",
+      "Every sweet prayer in your heart deserves to come true.",
+      "You don't even try, yet you make normal days feel special.",
+      "Only bright mornings and genuine joy are my wish for you.",
       "Until then, keep shining — happy birthday, Athea May. 💙"
     ];
 
@@ -2004,16 +2004,18 @@
     }
 
     let galleryIndex = 0;
+    let galleryFadeTimer = null;
     function showGalleryItem(i) {
       galleryIndex = (i + HER_MEMORIES.length) % HER_MEMORIES.length;
       const item = HER_MEMORIES[galleryIndex];
+      clearTimeout(galleryFadeTimer);
+      galleryCount.textContent = `${galleryIndex + 1} / ${HER_MEMORIES.length}`;
       lightboxImg.style.opacity = '0';
-      setTimeout(() => {
+      galleryFadeTimer = setTimeout(() => {
         lightboxImg.src = item.src;
         lightboxQuote.textContent = item.spreadQuote;
-        galleryCount.textContent = `${galleryIndex + 1} / ${HER_MEMORIES.length}`;
         lightboxImg.style.opacity = '1';
-      }, 150);
+      }, 120);
     }
 
     function openGallery(i) {
