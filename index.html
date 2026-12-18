@@ -2139,12 +2139,31 @@
       { x: 0.32, y: -0.78 }
     ];
 
+    function layoutHeartTiles() {
+      const tiles = heartCollageBox.querySelectorAll('.heart-tile');
+      if (!tiles.length) return;
+      const radiusX = Math.min((window.innerWidth - 88) / 2.0, 220);
+      const radiusY = Math.min(window.innerHeight * 0.25, 155);
+      tiles.forEach((tile, idx) => {
+        const pt = HEART_COORDS[idx];
+        const tx = Math.round(pt.x * radiusX);
+        const ty = Math.round(pt.y * radiusY - 48);
+        const rot = `${(idx % 2 === 0 ? 1 : -1) * 3}deg`;
+        tile.style.setProperty('--tx', `${tx}px`);
+        tile.style.setProperty('--ty', `${ty}px`);
+        tile.style.setProperty('--rot', rot);
+        if (tile.classList.contains('dealt')) {
+          tile.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(1) rotate(${rot})`;
+        }
+      });
+    }
+
     function launchHeartCollageStage() {
       stageHeart.classList.add('active');
       heartCaption.classList.remove('show');
       heartCollageBox.querySelectorAll('.heart-tile').forEach(el => el.remove());
 
-      const radiusX = Math.min(window.innerWidth * 0.36, 220);
+      const radiusX = Math.min((window.innerWidth - 88) / 2.0, 220);
       const radiusY = Math.min(window.innerHeight * 0.25, 155);
 
       HEART_COORDS.forEach((pt, idx) => {
@@ -2175,8 +2194,10 @@
         heartCollageBox.appendChild(tile);
 
         sequenceTimeouts.push(setTimeout(() => {
+          const curTx = tile.style.getPropertyValue('--tx');
+          const curTy = tile.style.getPropertyValue('--ty');
           tile.classList.add('dealt');
-          tile.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(1) rotate(${rot})`;
+          tile.style.transform = `translate3d(${curTx}, ${curTy}, 0) scale(1) rotate(${rot})`;
           sequenceTimeouts.push(setTimeout(() => {
             tile.style.animationDelay = `${(idx % 8) * 0.25}s`;
             tile.classList.add('floating');
@@ -2457,6 +2478,7 @@
       initParticleCanvas();
       initConfettiCanvas();
       initFireworksCanvas();
+      if (stageHeart.classList.contains('active')) layoutHeartTiles();
     });
 
     window.addEventListener('DOMContentLoaded', () => {
