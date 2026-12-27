@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#dbeeff" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d051a" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Heart QR Gift Card for Athea May 💙" />
-  <meta property="og:description" content="Scan this heart-shaped QR code to open Athea May's bright sky-blue birthday surprise." />
-  <meta property="og:image" content="https://kirito270904.github.io/athea-may-birthday/heart-qr.png?v=5" />
-  <title>Heart QR Gift for Athea May 💙</title>
-  <link rel="preload" as="image" href="heart-qr.png?v=5" />
+  <meta property="og:title" content="Heart QR Gift Card for Athea May 💖" />
+  <meta property="og:description" content="Scan this pink heart-shaped QR code to open Athea May's neon-pink birthday surprise!" />
+  <meta property="og:image" content="https://kirito270904.github.io/athea-may-birthday/heart-qr.png?v=6" />
+  <title>Gift QR Code for Athea May 🎁</title>
+  <link rel="preload" as="image" href="heart-qr.png?v=6" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -18,12 +18,12 @@
 
     body {
       min-height: 100vh;
+      min-height: 100dvh;
       background:
-        radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.92) 0%, transparent 42%),
-        radial-gradient(circle at 82% 16%, rgba(125, 211, 252, 0.42) 0%, transparent 38%),
-        radial-gradient(circle at 78% 86%, rgba(96, 165, 250, 0.36) 0%, transparent 44%),
-        linear-gradient(165deg, #ffffff 0%, #ecf5ff 44%, #c6e2ff 100%);
-      color: #142c66;
+        radial-gradient(circle at 20% 20%, rgba(255, 42, 133, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 82% 82%, rgba(157, 42, 232, 0.22) 0%, transparent 48%),
+        radial-gradient(circle at center, #1e0b2e 0%, #07030d 100%);
+      color: #ffffff;
       font-family: 'Outfit', sans-serif;
       display: flex;
       flex-direction: column;
@@ -35,7 +35,6 @@
       position: relative;
     }
 
-    /* Soft ambient sky orbs & floating mini hearts */
     .bg-decor {
       position: fixed;
       inset: 0;
@@ -47,16 +46,16 @@
     .bg-heart {
       position: absolute;
       bottom: -30px;
-      font-size: 1.1rem;
-      color: rgba(59, 130, 246, 0.35);
+      opacity: 0;
       animation: floatUp linear infinite;
+      will-change: transform, opacity;
     }
 
     @keyframes floatUp {
-      0%   { transform: translateY(0) scale(0.85) rotate(-6deg); opacity: 0; }
-      15%  { opacity: 0.75; }
-      85%  { opacity: 0.65; }
-      100% { transform: translateY(-112vh) scale(1.1) rotate(8deg); opacity: 0; }
+      0%   { transform: translate3d(0, 0, 0) scale(0.85) rotate(-6deg); opacity: 0; }
+      18%  { opacity: 0.72; }
+      82%  { opacity: 0.58; }
+      100% { transform: translate3d(0, -112vh, 0) scale(1.1) rotate(8deg); opacity: 0; }
     }
 
     .permanent-badge {
@@ -67,43 +66,41 @@
       gap: 7px;
       padding: 6px 16px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.88);
-      border: 1.5px solid rgba(59, 130, 246, 0.36);
-      color: #1d4ed8;
+      background: rgba(0, 243, 255, 0.12);
+      border: 1px solid rgba(0, 243, 255, 0.45);
+      color: #7afcff;
       font-size: 0.76rem;
       font-weight: 700;
       letter-spacing: 1px;
       text-transform: uppercase;
-      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.14);
-      backdrop-filter: blur(6px);
+      box-shadow: 0 0 18px rgba(0, 243, 255, 0.18);
     }
 
     .badge-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.24);
+      background: #00f3ff;
+      box-shadow: 0 0 10px #00f3ff;
       animation: dotPulse 1.8s ease-in-out infinite;
     }
 
     @keyframes dotPulse {
-      0%, 100% { transform: scale(1); }
-      50%      { transform: scale(1.22); }
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50%      { transform: scale(1.25); opacity: 1; }
     }
 
     .gift-box-card {
       position: relative;
       z-index: 2;
       width: min(92vw, 396px);
-      background: linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, rgba(235, 245, 255, 0.94) 100%);
-      border-radius: 32px;
-      border: 2px solid rgba(96, 165, 250, 0.45);
+      background: linear-gradient(165deg, #160824 0%, #0b0612 100%);
+      border-radius: 30px;
+      border: 2px solid rgba(255, 77, 166, 0.55);
       box-shadow:
-        0 26px 62px rgba(30, 64, 175, 0.18),
-        0 0 0 7px rgba(255, 255, 255, 0.62),
-        0 0 46px rgba(96, 165, 250, 0.34),
-        inset 0 2px 0 rgba(255, 255, 255, 0.95);
+        0 24px 64px rgba(0, 0, 0, 0.82),
+        0 0 46px rgba(255, 42, 133, 0.36),
+        inset 0 1px 0 rgba(255, 184, 230, 0.28);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -114,16 +111,16 @@
     }
 
     @keyframes cardIn {
-      from { opacity: 0; transform: translateY(16px) scale(0.95); }
-      to   { opacity: 1; transform: translateY(0) scale(1); }
+      from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.95); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
 
     .gift-box-card::before {
       content: "";
       position: absolute;
       inset: 8px;
-      border-radius: 24px;
-      border: 1px dashed rgba(96, 165, 250, 0.38);
+      border-radius: 22px;
+      border: 1px dashed rgba(255, 133, 192, 0.3);
       pointer-events: none;
     }
 
@@ -133,11 +130,11 @@
       left: -52px;
       width: 196px;
       height: 26px;
-      background: linear-gradient(90deg, #3b82f6, #60a5fa, #3b82f6);
-      border-top: 2px solid rgba(255, 255, 255, 0.88);
-      border-bottom: 2px solid rgba(255, 255, 255, 0.88);
+      background: linear-gradient(90deg, #ff1a53, #ff4d79, #ff1a53);
+      border-top: 1.5px solid rgba(255, 220, 238, 0.55);
+      border-bottom: 1.5px solid rgba(255, 220, 238, 0.55);
       transform: rotate(-38deg);
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.32);
+      box-shadow: 0 4px 16px rgba(255, 26, 83, 0.58);
       z-index: 1;
     }
 
@@ -147,11 +144,11 @@
       right: -54px;
       width: 184px;
       height: 22px;
-      background: linear-gradient(90deg, #60a5fa, #93c5fd, #60a5fa);
-      border-top: 2px solid rgba(255, 255, 255, 0.88);
-      border-bottom: 2px solid rgba(255, 255, 255, 0.88);
+      background: linear-gradient(90deg, #ff1a53, #ff4d79, #ff1a53);
+      border-top: 1.5px solid rgba(255, 220, 238, 0.55);
+      border-bottom: 1.5px solid rgba(255, 220, 238, 0.55);
       transform: rotate(-38deg);
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+      box-shadow: 0 4px 14px rgba(255, 26, 83, 0.52);
       z-index: 1;
     }
 
@@ -159,8 +156,8 @@
       position: absolute;
       top: 14px;
       left: 18px;
-      font-size: 1.9rem;
-      filter: drop-shadow(0 4px 8px rgba(59, 130, 246, 0.38));
+      font-size: 2.15rem;
+      filter: drop-shadow(0 4px 10px rgba(255, 0, 85, 0.65));
       z-index: 3;
     }
 
@@ -171,7 +168,7 @@
       font-weight: 700;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: #2563eb;
+      color: #ff99cc;
     }
 
     .card-title {
@@ -180,10 +177,8 @@
       font-family: 'Dancing Script', cursive;
       font-size: 2.25rem;
       line-height: 1.1;
-      background: linear-gradient(90deg, #1e3a8a, #2563eb, #0284c7);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      color: #ffb8e6;
+      text-shadow: 0 0 18px rgba(255, 42, 133, 0.85);
       margin-bottom: 2px;
     }
 
@@ -196,10 +191,9 @@
       background: #ffffff;
       border-radius: 26px;
       padding: 8px;
-      border: 1.5px solid #cfe3ff;
       box-shadow:
-        0 14px 34px rgba(29, 78, 216, 0.16),
-        0 0 28px rgba(96, 165, 250, 0.28);
+        0 0 34px rgba(255, 42, 133, 0.62),
+        0 12px 30px rgba(0, 0, 0, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -211,7 +205,6 @@
       object-fit: contain;
       display: block;
       border-radius: 20px;
-      filter: drop-shadow(0 6px 14px rgba(59, 130, 246, 0.22));
     }
 
     .card-footer-row {
@@ -226,20 +219,20 @@
 
     .gift-text {
       font-family: 'Dancing Script', cursive;
-      font-size: 1.85rem;
-      color: #1d4ed8;
-      text-shadow: 0 0 10px rgba(255, 255, 255, 0.95);
+      font-size: 1.9rem;
+      color: #ffffff;
+      text-shadow: 0 0 12px rgba(255, 77, 166, 0.85);
     }
 
     .scan-chip {
       font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.6px;
-      color: #1e40af;
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: #ffd6ec;
+      background: rgba(255, 42, 133, 0.22);
+      border: 1px solid rgba(255, 133, 192, 0.5);
       border-radius: 999px;
-      padding: 4px 11px;
+      padding: 4px 12px;
     }
 
     .steps-row {
@@ -255,12 +248,11 @@
     .step-pill {
       font-size: 0.76rem;
       font-weight: 600;
-      color: #1e3a6e;
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid rgba(96, 165, 250, 0.35);
+      color: #ffe3f2;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 133, 192, 0.28);
       border-radius: 999px;
       padding: 5px 12px;
-      box-shadow: 0 4px 12px rgba(30, 64, 175, 0.08);
     }
 
     .instructions {
@@ -268,8 +260,8 @@
       z-index: 2;
       text-align: center;
       max-width: 440px;
-      font-size: 0.88rem;
-      color: #1e3a6e;
+      font-size: 0.9rem;
+      color: #ffd6ec;
       line-height: 1.5;
     }
 
@@ -278,9 +270,9 @@
       z-index: 2;
       font-size: 0.76rem;
       font-weight: 600;
-      color: #1d4ed8;
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid rgba(96, 165, 250, 0.32);
+      color: #ff99cc;
+      background: rgba(255, 42, 133, 0.12);
+      border: 1px solid rgba(255, 77, 166, 0.35);
       border-radius: 999px;
       padding: 5px 14px;
       word-break: break-all;
@@ -301,28 +293,28 @@
     .btn {
       position: relative;
       overflow: hidden;
-      padding: 11px 21px;
+      padding: 11px 22px;
       border-radius: 999px;
-      border: 1.5px solid rgba(255, 255, 255, 0.55);
-      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      background: linear-gradient(135deg, #ff2a85, #9d2ae8);
       color: #ffffff;
       font-family: inherit;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+      box-shadow: 0 6px 22px rgba(255, 42, 133, 0.48);
       text-decoration: none;
       font-size: 0.88rem;
-      transition: transform 0.16s ease, box-shadow 0.2s ease;
+      transition: transform 0.16s ease;
     }
 
     .btn:hover { transform: translateY(-1.5px); }
-    .btn:active { transform: scale(0.98); }
+    .btn:active { transform: scale(0.97); }
 
     .btn.ghost {
-      background: rgba(255, 255, 255, 0.94);
-      color: #1d4ed8;
-      border: 1.5px solid rgba(59, 130, 246, 0.48);
-      box-shadow: 0 6px 16px rgba(30, 64, 175, 0.12);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffd6ec;
+      border: 1.5px solid rgba(255, 133, 192, 0.48);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
     }
 
     .btn.primary::after {
@@ -332,14 +324,14 @@
       left: -80%;
       width: 50%;
       height: 100%;
-      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.38), transparent);
       transform: skewX(-20deg);
       animation: shine 3.4s ease-in-out infinite;
       pointer-events: none;
     }
 
     @keyframes shine {
-      0%, 58% { transform: translateX(-140%) skewX(-20deg); }
+      0%, 60% { transform: translateX(-140%) skewX(-20deg); }
       100%    { transform: translateX(340%) skewX(-20deg); }
     }
 
@@ -361,17 +353,17 @@
 
   <div class="gift-box-card" id="giftCard">
     <div class="ribbon-top-left" aria-hidden="true"></div>
-    <div class="bow-knot" aria-hidden="true">💙</div>
+    <div class="bow-knot" aria-hidden="true">🎀</div>
     <div class="card-kicker">Scan Me ✨</div>
     <h1 class="card-title">For Athea May</h1>
 
     <div class="qr-heart-stage">
-      <img id="heartQrImg" src="heart-qr.png?v=5" alt="Heart-shaped QR code for Athea May's Birthday Surprise" />
+      <img id="heartQrImg" src="heart-qr.png?v=6" alt="Pink heart-shaped QR code for Athea May's Birthday Surprise" />
     </div>
 
     <div class="card-footer-row">
-      <div class="gift-text">Birthday Gift</div>
-      <div class="scan-chip">Heart QR 💙</div>
+      <div class="gift-text">Gift</div>
+      <div class="scan-chip">Heart QR 💖</div>
     </div>
     <div class="ribbon-bottom-right" aria-hidden="true"></div>
   </div>
@@ -383,45 +375,41 @@
   </div>
 
   <div class="instructions">
-    📱 <strong>Scan this heart-shaped QR code with Athea May's phone camera!</strong><br/>
-    Hosted permanently on GitHub Pages — never expires, even when your PC is turned off.
+    📱 <strong>Scan this pink heart QR Code with Athea May's cellphone camera!</strong><br/>
+    Hosted permanently on GitHub Pages — never expires, even when your PC is turned off!
   </div>
 
-  <div class="url-pill" id="urlDisplay">https://kirito270904.github.io/athea-may-birthday/?v=5</div>
+  <div class="url-pill" id="urlDisplay">https://kirito270904.github.io/athea-may-birthday/?v=6</div>
 
   <div class="btn-row">
-    <a class="btn primary" id="downloadBtn" href="heart-qr.png?v=5" download="Athea-May-Heart-QR.png">⬇️ Download Heart QR</a>
+    <a class="btn primary" id="downloadBtn" href="heart-qr.png?v=6" download="Athea-May-Pink-Heart-QR.png">⬇️ Download Heart QR</a>
     <button class="btn ghost" id="copyBtn" type="button">📋 Copy Link</button>
-    <a class="btn ghost" id="previewLink" href="https://kirito270904.github.io/athea-may-birthday/?v=5" target="_blank" rel="noopener">👀 Preview Her Surprise</a>
+    <a class="btn ghost" id="previewLink" href="https://kirito270904.github.io/athea-may-birthday/?v=6" target="_blank" rel="noopener">👀 Preview Her Surprise</a>
   </div>
 
   <script>
-    const PERMANENT_URL = "https://kirito270904.github.io/athea-may-birthday/?v=5";
+    const PERMANENT_URL = "https://kirito270904.github.io/athea-may-birthday/?v=6";
     const surpriseUrl = window.location.hostname.includes('github.io')
-      ? new URL('./?v=5', window.location.href).href
+      ? new URL('./?v=6', window.location.href).href
       : PERMANENT_URL;
 
-    const previewLink = document.getElementById('previewLink');
-    const urlDisplay = document.getElementById('urlDisplay');
-    const copyBtn = document.getElementById('copyBtn');
+    document.getElementById('previewLink').href = surpriseUrl;
+    document.getElementById('urlDisplay').textContent = surpriseUrl;
+
     const bgDecor = document.getElementById('bgDecor');
-
-    previewLink.href = surpriseUrl;
-    urlDisplay.textContent = surpriseUrl;
-
-    // Gentle floating sky-blue & white mini hearts in the background
-    const icons = ['💙', '🤍', '✦', '🩵', '✧'];
-    for (let i = 0; i < 14; i++) {
+    const icons = ['💖', '✨', '💗', '✦', '💕'];
+    for (let i = 0; i < 12; i++) {
       const el = document.createElement('span');
       el.className = 'bg-heart';
       el.textContent = icons[i % icons.length];
-      el.style.left = (4 + Math.random() * 92) + 'vw';
-      el.style.fontSize = (0.78 + Math.random() * 0.72) + 'rem';
+      el.style.left = (5 + Math.random() * 90) + 'vw';
+      el.style.fontSize = (0.78 + Math.random() * 0.65) + 'rem';
       el.style.animationDuration = (9 + Math.random() * 8) + 's';
       el.style.animationDelay = (-Math.random() * 14) + 's';
       bgDecor.appendChild(el);
     }
 
+    const copyBtn = document.getElementById('copyBtn');
     let copyTimer = null;
     copyBtn.addEventListener('click', async () => {
       try {
@@ -442,9 +430,7 @@
         copyBtn.textContent = '⚠️ Copy Manually';
       }
       clearTimeout(copyTimer);
-      copyTimer = setTimeout(() => {
-        copyBtn.textContent = '📋 Copy Link';
-      }, 2000);
+      copyTimer = setTimeout(() => { copyBtn.textContent = '📋 Copy Link'; }, 2000);
     });
   </script>
 </body>
